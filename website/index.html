@@ -170,12 +170,11 @@ header .in{text-align:left;margin-top:-51vw;padding-bottom:52px}header .live::af
 h1{font-size:clamp(31px,8.9vw,38px);line-height:1.04}header .in>p{font-size:18px;margin-top:12px}header .go{margin-top:20px;justify-content:flex-start}header .go .btn{flex:1 1 104px;padding-inline:14px}header .go .phone{flex-basis:178px}.chip{display:flex;justify-content:space-between;margin-top:12px;padding-left:14px;font-size:16px;gap:8px}header .in>.addr{margin-top:14px}
 #modes{padding-block:8px 110px}.modes{grid-template-columns:minmax(0,1fr);gap:76px;padding-top:44px}.mode h3{font-size:31px}
 #skins{padding-bottom:84px}#skins .head{padding-top:30px}
-.tabs{gap:6px;margin-inline:-6px}.tab{padding:9px 8px 12px;align-items:center;text-align:center;clip-path:none}.tab img{width:66px}.tab b{font-size:15px}.tab i{display:none}
-.panel{margin-inline:-6px}
-.room{margin-inline:0}.room::after{background:linear-gradient(180deg,#07061af2,#07061ac4 22%,#07061a00 48%)}
+.tabs{gap:5px}.tab{padding:9px 4px 12px;align-items:center;text-align:center;clip-path:none}.tab img{width:66px}.tab b{font-size:clamp(14px,3.85vw,15px)}.tab i{display:none}
+.room::after{background:linear-gradient(180deg,#07061af2,#07061acc 31%,#07061a00 53%)}
 .room .say{left:18px;right:18px;top:18px;translate:none;width:auto}.room .say p{font-size:17px;margin-top:6px}.price b{font-size:24px}.room h3{font-size:32px}
 .room figure{left:9%;right:9%;top:36%;width:auto}figcaption{display:none}
-.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}.tiles li{padding:14px 12px 12px}.tiers{flex-direction:column;padding-inline:2px}
+.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}.tiles li{padding:14px 12px 12px}.tiers{flex-direction:column}
 #board{margin-top:76px}#board ul{grid-template-columns:minmax(0,1fr)}.podium{width:88%;margin-top:-64px}#board .in>div{padding-block:30px 48px}#board .btn{width:100%}
 #start{padding-block:76px 72px}.steps{gap:40px}.steps li{display:block}.vis{height:226px}.steps h3{margin-top:16px}
 .hand{margin-top:44px;padding:26px 20px;grid-template-columns:minmax(0,1fr)}.hand dl{flex-wrap:wrap}.hand .btn{width:100%}.hand .go{width:100%}
@@ -183,6 +182,7 @@ h1{font-size:clamp(31px,8.9vw,38px);line-height:1.04}header .in>p{font-size:18px
 .two{padding-block:72px 84px;gap:60px}.rules{grid-template-columns:minmax(0,1fr)}
 #end{padding-top:92vw;padding-bottom:48px}#end .sky{object-position:50% 0}.crew{width:100vw}#end .go .btn{flex:1 1 150px}
 }
+@media(max-width:380px){.room h3{font-size:29px}.room figure{top:39%}}
 @media(prefers-reduced-motion:no-preference){
 html{scroll-behavior:smooth}
 @supports((animation-timeline:view()) and (animation-range:entry)){.modes .top,.podium,.squad{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 90%}@keyframes rise{from{transform:translateY(34px)}}}
