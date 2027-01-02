@@ -11,4 +11,5 @@ This folder is the website. Anything pushed to `main` in here goes live on https
 - The page is `index.html`, with its styles and script inside. If it's missing or cut off at the end, the website stays on the last good version.
 - Pictures, fonts and videos sit next to it. A new file needs no extra step, just link to it by its name.
 - If you replace a picture and keep its name, change the `?v=` behind it in `index.html`. Otherwise people who were just on the page can see the old one for up to an hour.
+- The names and kills on the podium are filled in when the page is opened. The ones written in `index.html` only show if that ever stops working, so changing them there does nothing.
 - This repository is public. Don't put keys, passwords or unreleased things in it.
