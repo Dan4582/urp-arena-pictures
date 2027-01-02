@@ -188,6 +188,7 @@ html{scroll-behavior:smooth}
 @supports((animation-timeline:view()) and (animation-range:entry)){.modes .top,.podium,.squad{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 90%}@keyframes rise{from{transform:translateY(34px)}}}
 }
 /* phones from before 2022 */
+@supports not (color:color-mix(in srgb,red,blue)){.mode .say{background:linear-gradient(0deg,#0d0930,#0d0930e0 44%,#0d093000)}.tiles li{background:#1b1549}}
 @supports not (width:1cqh){.view img{width:100%;left:0;translate:none}.view .full{height:100%;object-fit:cover}.view .top{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
