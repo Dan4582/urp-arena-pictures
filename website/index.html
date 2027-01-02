@@ -266,12 +266,15 @@ const solid=()=>nav.classList.toggle('solid',scrollY>40);addEventListener('scrol
 for(const b of document.querySelectorAll('[data-copy]'))b.addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText(b.dataset.copy);said.textContent='Address copied. The port is 27015.'}catch{said.textContent=b.dataset.copy+', port 27015'}
   said.classList.add('on');clearTimeout(t);t=setTimeout(()=>said.classList.remove('on'),2600)});
-const v=document.getElementById('live');
-if(v&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!navigator.connection?.saveData){
-  const go=()=>{v.src=matchMedia('(min-width:760px)').matches?v.dataset.pc:v.dataset.phone;v.addEventListener('playing',()=>{v.classList.add('on');s.hidden=false},{once:true});v.play().catch(()=>{})},s=document.getElementById('still');
-  let held=false;s.addEventListener('click',()=>{held=!held;s.classList.toggle('off',held);s.setAttribute('aria-label',held?'Play the moving background':'Pause the moving background');held?v.pause():v.play()});
-  new IntersectionObserver(([e])=>{if(!v.src)return;e.isIntersecting&&!held?v.play().catch(()=>{}):v.pause()}).observe(v);
-  document.readyState==='complete'?go():addEventListener('load',go)}
+const v=document.getElementById('live'),s=document.getElementById('still');
+/* the picture moves by itself, unless the visitor turned animations off, saves data or the browser blocks it: then there is a play button */
+let held=matchMedia('(prefers-reduced-motion:reduce)').matches||!!navigator.connection?.saveData;
+const show=()=>{s.hidden=false;s.classList.toggle('off',held);s.setAttribute('aria-label',held?'Play the moving background':'Pause the moving background')};
+const play=()=>{if(!v.src)v.src=matchMedia('(min-width:760px)').matches?v.dataset.pc:v.dataset.phone;v.play().catch(e=>{if(e.name==='NotAllowedError'){held=true;show()}})};
+v.addEventListener('playing',()=>{v.classList.add('on');show()},{once:true});
+s.addEventListener('click',()=>{held=!held;held?v.pause():play();show()});
+new IntersectionObserver(([e])=>{if(held||!v.src)return;e.isIntersecting?play():v.pause()}).observe(v);
+const go=()=>held?show():play();document.readyState==='complete'?go():addEventListener('load',go);
 const tabs=[...document.querySelectorAll('[role=tab]')];
 const pick=(x,f)=>{for(const o of tabs){const on=o===x;o.setAttribute('aria-selected',on);o.tabIndex=on?0:-1;document.getElementById(o.dataset.p).hidden=!on}if(f)x.focus()};
 tabs.forEach((x,i)=>{x.addEventListener('click',()=>pick(x));x.addEventListener('keydown',e=>{const n={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[e.key];if(n===undefined)return;e.preventDefault();pick(tabs[(n+tabs.length)%tabs.length],true)})});
